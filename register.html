@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Register</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="ui_common.js"></script>
+        <script src="ui_users.js"></script>
+    </head>
+    <body onload="loadNav()">
+        <nav id="nav"></nav>
+        <h1 id="login_header">Create an account</h1>
+        <p class="form_subtitle">You can hold and buy seats as soon as you sign up.</p>
+        <div id="login_form">
+            <p id="message" class="message_box"></p>
+            <div>
+                <label for="username">Username</label>
+                <input type="text" id="username">
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" id="password">
+            </div>
+            <p class="form_hint">3–20 letters, digits or _, starting with a letter. Password: at least 8 characters.</p>
+            <div>
+                <button type="button" class="primary_btn" onclick="register()">Create account</button>
+            </div>
+            <p class="form_footer">Already have an account? <a href="login.html">Log in</a></p>
+        </div>
+    </body>
+</html>

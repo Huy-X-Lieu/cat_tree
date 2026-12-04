@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Admin</title>
+		<link rel="stylesheet" href="style.css">
+		<script src="ui_common.js"></script>
+		<script src="ui_admin.js"></script>
+	</head>
+	<body onload="initAdmin()">
+		<nav id="nav"></nav>
+		<div id="content_container">
+			<div id="admin_top">
+				<h1 id="admin_header">Manage events</h1>
+				<a id="new_event" href="event_form.html" class="primary_btn">New event</a>
+			</div>
+			<div id="message" class="message_box"></div>
+			<div id="admin_table_box">
+				<table id="admin_table">
+					<thead>
+						<tr>
+							<th>Event</th>
+							<th>Date</th>
+							<th>Status</th>
+							<th class="seats_col">Seats left</th>
+							<th></th>
+						</tr>
+					</thead>
+					<tbody id="event_rows"></tbody>
+				</table>
+			</div>
+		</div>
+	</body>
+</html>

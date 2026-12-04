@@ -1,0 +1,781 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+body{
+    color: #0c234b;
+    background: #F3F5F8;
+    box-sizing: border-box;
+    min-width: 1000px;
+
+}
+
+#nav{
+    display: flex;
+    width: 100%;
+    height: 80px;
+    align-items: center;
+    padding: 0 100px;
+    background: white;
+    border-bottom: 1px solid #D9DEE7;
+
+
+    a{
+        text-decoration: none;
+        font-size: 24px;
+        line-height: 1.5;
+        font-weight: 400;
+        font-family: Arial, sans-serif;
+        color: #0c234b;
+
+        margin-left: 40px;
+        vertical-align: middle;
+        white-space: nowrap;
+
+        display: inline-block;
+
+    }
+
+    a:hover{
+        text-decoration: underline;
+    }
+
+    .logo{
+        margin-left: 0px;
+        margin-right: auto;     /* pushes the other links to the right edge */
+        font-family: Optima, serif;
+        font-size: 36px;
+        font-weight: bold;
+    }
+
+    .logo:hover{
+        text-decoration: none;
+    }
+}
+
+h1#login_header{
+    font-family: Optima, serif;
+    margin: 100px auto 0px;
+    text-align: center;
+}
+
+
+p.error_msg#message {
+    display: none;
+    margin: 0 auto;
+    width: 30%;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #AB0520;
+    background: #FBEDEF;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.form_subtitle{
+    text-align: center;
+    color: #5E6880;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+#login_form{
+    min-width: 300px;
+    width: 30%;
+    max-width: 1000px;
+    margin: 0 auto;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    color: #0c234b;
+    font-weight: bold;
+
+    div{
+        margin: 30px auto;
+        width: 100%;
+
+        label{
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input{
+            width: 100%;
+            height: 40px;
+            border: 1px solid #0c234b;
+            border-radius: 10px;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            padding: 0 12px;
+        }
+
+        button{
+            display: block;
+            width: 100%;
+            margin: 0 auto;
+        }
+    }
+
+    .form_hint{
+        color: #5E6880;
+        font-weight: 400;
+        font-size: 15px;
+    }
+
+    .form_footer{
+        border-top: 1px solid #D9DEE7;
+        padding-top: 20px;
+        font-weight: 400;
+
+        a{
+            color: #0c234b;
+        }
+    }
+}
+
+
+
+
+
+#content_container{
+    width: 80%;
+    min-width: 1000px;
+    max-width: 2000px;
+    margin: 50px auto 0;
+    font-family: Arial,sans-serif;
+    font-size: 16px;
+
+    h1#home_header{
+        font-family: Optima, serif;
+        font-size: 48px;
+        margin: 100px auto 30px;
+    }
+
+    p.subtitle{
+        color: #5E6880;
+        margin-bottom: 30px;
+    }
+
+    #events{
+        margin-top: 20px;
+        background: white;
+        border: 1px solid #D9DEE7;
+        border-radius: 10px;
+        font-family: Arial, sans-serif;
+
+        .event_card{
+            display: flex;
+            min-height: 150px;
+            width: 100%;
+            text-decoration: none;
+            color: #0c234b;
+            font-size: 24px;
+            border-bottom: 1px solid #D9DEE7;
+            padding: 20px;
+            align-items: center;
+
+
+
+            .event_date{
+                width: 15%;
+
+                span{
+                    display: block;
+                    text-align: center;
+                    font-size: 16px;
+                    font-weight: 200;
+                    vertical-align: middle;
+                    color: #5E6880;
+                }
+
+                .day_in_month{
+                    color: #0C234B;
+                    font-size: 36px;
+                    font-weight: 700;
+                    font-family: Optima, serif;
+                }
+            }
+
+            .event_info{
+                width: 55%;
+
+                span{
+                    display: block;
+                    text-align: left;
+                    font-size: 16px;
+                    font-weight: 200;
+                    vertical-align: middle;
+                    color: #5E6880;
+                }
+
+                .event_name{
+                    font-family: Optima, serif;
+                    font-weight: 700;
+                    font-size: 24px;
+                    color: #0c234b;
+                    margin-bottom: 10px;
+                }
+            }
+
+            .event_price{
+                width: 15%;
+                font-weight: 500;
+            }
+
+            .event_seat{
+                width: 15%;
+                font-weight: 300;
+                font-size: 16px;
+                text-align: right;
+                color: #5E6880;
+                padding-right: 20px;
+            }
+
+        }
+    }
+
+}
+
+#event_content_container{
+    width: 80%;
+    min-width: 1000px;
+    max-width: 2000px;
+    margin: 50px auto 0;
+    font-family: Arial,sans-serif;
+
+    #home_link{
+        color: #3A4459;
+        margin: 0;
+        font-size: 20px;
+    }
+
+    #event_info_detail{
+        display: flex;
+        margin-top: 30px;
+        font-size: 24px;
+
+
+        #event_info{
+            width: 70%;
+            margin: 0px;
+
+
+            #event_name{
+                font-family: Optima, serif;
+                font-size: 48px;
+                margin: 0px auto 30px;
+            }
+
+            p{
+                color: #5E6880;
+                font-size: 20px;
+                margin: 0 auto 20px;
+
+                span{
+                    color: #0c234b;
+                }
+            }
+
+            #event_description{
+                color: #0c234b;
+                font-weight: 200;
+                margin: 30px auto 0;
+            }
+        }
+
+        #event_seat{
+            width: 30%;
+            background: white;
+            border: 1px solid #D9DEE7;
+            border-radius: 8px;
+            padding: 20px;
+
+            *{
+                margin-bottom: 20px;
+            }
+
+            #event_price{
+                font-family: Optima, serif;
+                font-size: 48px;
+            }
+
+            #seats_left{
+                font-size: 20px;
+                color: #5E6880;;
+            }
+
+            .seat_bar{
+                height: 6px;
+                background: #E6EAF0;
+                border-radius: 3px;
+                overflow: hidden;
+
+                #seat_bar_fill{
+                    height: 100%;
+                    margin: 0;
+                    background: #0c234b;
+                }
+            }
+
+            #hold_seat_btn{
+                width: 100%;
+            }
+
+            #note{
+                color: #5E6880;
+                font-size: 16px;
+            }
+
+            #login_link{
+                color: #3A4459;
+                margin: 0 auto;
+                font-size: 16px;
+            }
+        }
+
+    }
+
+
+}
+
+
+
+.primary_btn{
+    height: 48px;
+    padding: 0 28px;
+    border-radius: 8px;
+    background: #0c234b;
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    border: 1px solid #0c234b;
+}
+
+.primary_btn:hover{
+    background: #16346A;
+}
+
+/* A grey button that can't be clicked ("Confirm and pay" after the hold expired) */
+.disabled_btn{
+    background: #D9DEE7;
+    border: 1px solid #D9DEE7;
+    color: #5E6880;
+}
+
+.disabled_btn:hover{
+    background: #D9DEE7;
+}
+
+/* A link that looks like a button ("New event") */
+a.primary_btn{
+    display: inline-block;
+    line-height: 46px;
+    text-decoration: none;
+}
+
+.secondary_btn{
+    height: 48px;
+    padding: 0 24px;
+    border: 1px solid #8A93A6;
+    border-radius: 8px;
+    background: white;
+    color: #0c234b;
+    font-size: 17px;
+}
+
+.secondary_btn:hover{
+    background: #F3F5F8;
+}
+
+.danger_btn{
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid #AB0520;
+    border-radius: 8px;
+    background: white;
+    color: #AB0520;
+    font-size: 15px;
+}
+
+.danger_btn:hover{
+    background: #FBEDEF;
+}
+
+
+/* The nav link of the page we are on */
+#nav .active{
+    font-weight: 700;
+}
+
+
+/* Tags: small labels such as "Last seat", "Confirmed", "Event cancelled" */
+.tag{
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    background: #E6EAF0;
+    color: #0c234b;
+}
+
+.tag_confirmed{
+    background: #E8F3EC;
+    color: #1E6B45;
+}
+
+.tag_cancelled{
+    background: #E6EAF0;
+    color: #3A4459;
+}
+
+.last_seat_tag{
+    background: #FBEDEF;
+    color: #AB0520;
+}
+
+
+/* Error messages from showMessage(). Red text; takes no space when empty. */
+.message_box{
+    color: #AB0520;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 2;
+
+    a{
+        color: #AB0520;
+    }
+}
+
+/* "No tickets yet." and similar */
+.empty_msg{
+    padding: 40px;
+    text-align: center;
+    font-size: 20px;
+    border: 1px dashed #8A93A6;
+    border-radius: 12px;
+
+    a{
+        color: #0c234b;
+    }
+}
+
+/* The page titles, like h1#home_header */
+#content_container{
+    h1#checkout_header,
+    h1#tickets_header{
+        font-family: Optima, serif;
+        font-size: 40px;
+        margin: 50px 0px 16px;
+    }
+
+    p#checkout_subtitle{
+        color: #5E6880;
+        margin-bottom: 30px;
+    }
+}
+
+
+/* checkout.html */
+#checkout_panel{
+    display: flex;
+    background: white;
+    border: 1px solid #D9DEE7;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+
+    #sale_info{
+        width: 60%;
+        padding: 40px;
+
+        #sale_title{
+            font-family: Optima, serif;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        #sale_venue,
+        #sale_date{
+            color: #3A4459;
+        }
+
+        #sale_price_line{
+            margin: 24px 0px 32px;
+            color: #5E6880;
+
+            #sale_price{
+                font-family: Optima, serif;
+                font-size: 30px;
+                font-weight: 700;
+                color: #0c234b;
+                margin-left: 8px;
+            }
+        }
+
+        #release{
+            margin-left: 16px;
+        }
+
+        #status_text{
+            margin-top: 12px;
+
+            a{
+                color: #0c234b;
+            }
+        }
+    }
+
+    /* The red box with the countdown */
+    #timer_box{
+        width: 40%;
+        padding: 40px;
+        background: #FBEDEF;
+        border-left: 2px dashed #D9DEE7;
+        border-radius: 0px 12px 12px 0px;
+        color: #AB0520;
+        font-size: 15px;
+
+        #countdown{
+            font-family: Optima, serif;
+            font-size: 104px;
+            margin: 16px 0px;
+        }
+
+        #timer_bar{
+            height: 4px;
+            background: #F2C4CC;
+            margin-bottom: 16px;
+
+            #timer_fill{
+                width: 100%;
+                height: 4px;
+                background: #AB0520;
+            }
+        }
+
+        #timer_note{
+            color: #3A4459;
+        }
+    }
+
+    /* When the hold runs out, the red box turns grey */
+    #timer_box.expired{
+        background: white;
+        color: #5E6880;
+    }
+}
+
+
+/* tickets.html */
+#tickets{
+    .ticket_card{
+        display: flex;
+        background: white;
+        border: 1px solid #D9DEE7;
+        border-radius: 12px;
+        margin-bottom: 20px;
+
+        .ticket_info{
+            width: 70%;
+            padding: 28px 32px;
+
+            .ticket_title{
+                display: block;
+                font-family: Optima, serif;
+                font-size: 26px;
+                font-weight: 700;
+                margin-bottom: 4px;
+            }
+
+            .ticket_date{
+                display: block;
+                color: #3A4459;
+                margin-bottom: 12px;
+            }
+        }
+
+        /* The right part of the ticket, after the dashed "tear" line */
+        .ticket_payment{
+            width: 30%;
+            padding: 28px 32px;
+            border-left: 2px dashed #D9DEE7;
+
+            .ticket_price{
+                display: block;
+                color: #5E6880;
+                margin-bottom: 4px;
+            }
+
+            .ticket_ref{
+                display: block;
+                font-family: Optima, serif;
+                font-size: 26px;
+                font-weight: 700;
+            }
+        }
+    }
+
+    /* A ticket for a cancelled event is grey */
+    .ticket_cancelled{
+        .ticket_title,
+        .ticket_ref{
+            color: #5E6880;
+        }
+    }
+}
+
+
+/* admin.html */
+#admin_top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 50px 0px 16px;
+
+    h1#admin_header{
+        font-family: Optima, serif;
+        font-size: 40px;
+    }
+}
+
+#admin_table_box{
+    background: white;
+    border: 1px solid #D9DEE7;
+    border-radius: 12px;
+}
+
+#admin_table{
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td{
+        padding: 18px 20px;
+        text-align: left;
+        font-size: 17px;
+        color: #3A4459;
+    }
+
+    th{
+        font-size: 14px;
+        color: #5E6880;
+    }
+
+    /* A line above every row of events */
+    td{
+        border-top: 1px solid #D9DEE7;
+    }
+
+    .title_col{
+        font-weight: 700;
+        color: #0c234b;
+    }
+
+    .seats_col{
+        text-align: right;
+    }
+
+    .sold_out{
+        font-weight: 700;
+        color: #AB0520;
+    }
+
+    .actions_col{
+        text-align: right;
+        white-space: nowrap;
+
+        a{
+            color: #0c234b;
+            margin-right: 20px;
+        }
+    }
+
+    .cancelled_row{
+        .title_col{
+            font-weight: 400;
+            color: #5E6880;
+        }
+    }
+}
+
+
+/* event_form.html: built like #login_form, but wider (640px) */
+#form_container{
+    width: 640px;
+    margin: 50px auto 80px;
+    font-family: Arial, sans-serif;
+
+    #back_link{
+        color: #0c234b;
+    }
+
+    h1#form_header{
+        font-family: Optima, serif;
+        font-size: 40px;
+        margin: 16px 0px;
+    }
+
+    #event_form{
+        background: white;
+        border: 1px solid #D9DEE7;
+        border-radius: 12px;
+        padding: 32px;
+
+        div{
+            margin-bottom: 20px;
+
+            label{
+                display: block;
+                margin-bottom: 6px;
+                font-size: 15px;
+                font-weight: 700;
+            }
+
+            input,
+            textarea{
+                width: 100%;
+                padding: 10px 14px;
+                border: 1px solid #8A93A6;
+                border-radius: 8px;
+                font-family: Arial, sans-serif;
+                font-size: 17px;
+                color: #0c234b;
+            }
+        }
+
+        /* Date and price side by side */
+        #date_price_row{
+            display: flex;
+            margin-bottom: 0px;
+
+            #date_field{
+                width: 60%;
+                margin-right: 16px;
+            }
+
+            #price_field{
+                width: 40%;
+            }
+        }
+
+        #capacity_note{
+            margin-top: 12px;
+            font-size: 15px;
+            color: #5E6880;
+        }
+
+        #form_buttons{
+            margin-bottom: 0px;
+
+            a{
+                margin-left: 24px;
+                color: #0c234b;
+            }
+        }
+    }
+}

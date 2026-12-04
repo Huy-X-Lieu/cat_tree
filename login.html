@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Log in</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="ui_common.js"></script>
+        <script src="ui_users.js"></script>
+    </head>
+    <body onload="loadNav()">
+        <nav id="nav"></nav>
+        <h1 id="login_header">Log in</h1>
+        <p class="form_subtitle">Use your CatTree username, not your NetID.</p>
+        <p id="message" class="error_msg"></p>
+        <div id="login_form">
+            <div>
+                <label for="username">Username</label>
+                <input type="text" id="username" required>
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <div>
+                <button type="button" class="primary_btn" onclick="login()">Log in</button>
+            </div>
+            <p class="form_footer">New here? <a href="register.html">Create an account</a></p>
+        </div>
+    </body>
+</html>

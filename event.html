@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>CatTree</title>
+		<link rel="stylesheet" href="style.css">
+		<script src="ui_common.js"></script>
+		<script src="ui_events.js"></script>
+		<script src="ui_sales.js"></script>
+	</head>
+	<body onload="initEvent()">
+		<nav id="nav"></nav>
+		<div id="event_content_container">
+			<a id="home_link" href="home.html">All events</a>
+			<div id="message" class="message_box"></div>
+			<div id="event_info_detail">
+				<div id="event_info">
+					<h1 id="event_name"></h1>
+					<p>When <span id="event_time"></span></p>
+					<p>Where <span id="event_location"></span></p>
+					<p id="event_description"></p>
+				</div>
+				<div id="event_seat">
+					<h1 id="event_price"></h1>
+					<p id="seats_left"></p>
+					<div class="seat_bar"><div id="seat_bar_fill"></div></div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

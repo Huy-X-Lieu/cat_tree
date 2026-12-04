@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Event</title>
+		<link rel="stylesheet" href="style.css">
+		<script src="ui_common.js"></script>
+		<script src="ui_admin.js"></script>
+	</head>
+	<body onload="initEventForm()">
+		<nav id="nav"></nav>
+		<div id="form_container">
+			<a id="back_link" href="admin.html">Manage events</a>
+			<h1 id="form_header">New event</h1>
+			<div id="message" class="message_box"></div>
+			<div id="event_form">
+				<div>
+					<label for="title">Title</label>
+					<input type="text" id="title">
+				</div>
+				<div>
+					<label for="description">Description</label>
+					<textarea id="description" rows="4"></textarea>
+				</div>
+				<div>
+					<label for="venue">Venue</label>
+					<input type="text" id="venue">
+				</div>
+				<div id="date_price_row">
+					<div id="date_field">
+						<label for="date">Date and time</label>
+						<input type="datetime-local" id="date">
+					</div>
+					<div id="price_field">
+						<label for="price">Price ($)</label>
+						<input type="number" id="price" min="0" step="1">
+					</div>
+				</div>
+				<div id="capacity_field">
+					<label for="capacity">Seats</label>
+					<input type="number" id="capacity" min="1" max="1000" step="1">
+					<p id="capacity_note">Seats can't be changed after the event is created.</p>
+				</div>
+				<div id="form_buttons">
+					<button type="button" id="save" class="primary_btn" onclick="saveEvent()">Save event</button>
+					<a href="admin.html">Discard</a>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
