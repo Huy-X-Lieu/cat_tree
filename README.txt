@@ -22,7 +22,7 @@ Demo accounts (every password is the username + 12345):
   admin / admin12345   (admin: Admin page to create, edit and cancel events)
   alice / alice12345   (user)
   bob   / bob12345     (user)
-  carol and will are also admins; 15 more plain users exist.
+  carol and will are also admins; 15 additional regular users exist.
 
 Try it:
   1. Log in as alice, open an event, click "Hold a seat",
@@ -32,11 +32,12 @@ Try it:
      in a private window log in as bob; both hold the 1-seat event
      (Front-Row Seat: Wildcats Basketball).
 
-A hold lasts 5 minutes. To test expiry faster, change "HOLD_SECONDS" in "sale.js"
+A hold lasts 5 minutes. To test expiry faster, change "HOLD_SECONDS" in "sales.js"
   const HOLD_SECONDS = 300; <- 5 minutes
   const HOLD_SECONDS = 20; <- 20 seconds
 
 Reset to the demo data (stop the server first): node reset.js
+WARNING: This deletes all existing users, events and sales data.
 Check the seat counts:               node check.js
 Watch the last-seat race:            node race-demo.js
 
@@ -53,9 +54,11 @@ Known limitations:
   - Two admins editing one event at the same time: the last save wins.
   - An event's number of seats can't be changed after it is created to prevent
     the new number of seats is fewer than the number of confirmed and held tickets.
-  - Cancelling an event doesn't refund tickets or end holds at once; a hold
-    on a cancelled event can still be confirmed until it expires (at most
-    5 minutes).
-  - Admin accounts have to be added through `mongosh`. This prevents users to
-    register themselve as "admin".
-  - Multiple events with the same venue a time can exist simultaneously
+  - Cancelling an event does not automatically refund confirmed tickets or
+    immediately release all existing holds. However, users can no longer
+    confirm an existing hold after the event has been cancelled.
+  - A race condition may still occur if event cancellation and ticket
+    confirmation happen concurrently.
+  - Admin accounts have to be added through `mongosh`. This prevents
+    users from registering themselves as administrators.
+  - Multiple events at the same venue and time can exist simultaneously.
