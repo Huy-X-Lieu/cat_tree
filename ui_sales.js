@@ -152,12 +152,12 @@ function drawCountdown(){
 }
 
 // The countdown is only to help the user: the server checks the time again on confirm.
-function holdExpired(){
+function holdExpired(message = 'Your hold expired.'){
     clearInterval(countdownTimer);
     secondsLeft = 0;
     drawCountdown();
 
-    document.getElementById('checkout_header').innerText = 'Hold expired';
+    document.getElementById('checkout_header').innerText = 'Hold unavailable';
     document.getElementById('checkout_subtitle').style.display = 'none';
     document.getElementById('timer_box').classList.add('expired');
     document.getElementById('release').style.display = 'none';
@@ -166,7 +166,7 @@ function holdExpired(){
     confirmButton.disabled = true;
     confirmButton.classList.add('disabled_btn');     // grey, so it looks off
 
-    showMessage('Your hold expired. ');
+    showMessage(message + ' ');
     const link = document.createElement('a');
     link.setAttribute('href', `/event.html?id=${saleEventId}`);
     link.innerText = 'Back to the event';
@@ -191,7 +191,7 @@ async function confirmSale(){
             window.location.href = '/tickets.html';
         }else if(err.status === 410){
             // The hold expired or was released.
-            holdExpired();
+            holdExpired(err.message);
         }else{
             showMessage(err.message);
             setCheckoutButtons(true);

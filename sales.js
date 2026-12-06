@@ -156,7 +156,23 @@ const confirmSale = async function (req, res) {
 
     const saleId = new ObjectId(req.params.id);
     const userId = new ObjectId(req.session.userId);
+    const heldSale = await sales.findOne({
+    '_id': saleId,
+    'userId': userId,
+    'status': 'held'
+    });
 
+if (heldSale) {
+    const theEvent = await events.findOne({
+        '_id': heldSale.eventId
+    });
+    if (!theEvent || theEvent.status !== 'on_sale') {
+        await giveSeatBack(heldSale, 'released');
+        return res.status(410).json({
+            'error': 'This event has been cancelled.'
+        });
+    }
+}
     const paymentRef = 'CATSH-' + Math.round(Math.random() * 1000000);
     const result = await sales.updateOne(
         {'_id': saleId, 'userId': userId, 'status': 'held', expiresAt: {'$gt': new Date()}},
