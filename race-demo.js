@@ -5,7 +5,17 @@ const {events, connectDb, closeDb} = require('./db');
 
 const BUYERS = 20;
 
-// Check for available seats before taking a seat
+// It runs the race twice: once with the unsafe checkThenTake and once with
+// atomicTake, the way sales.js holds a seat. checkThenTake usually lets several
+// buyers "win" the single seat; atomicTake always lets exactly one win.
+
+/**
+ * The WRONG way: read seatsLeft, then write seatsLeft - 1 in a second step.
+ * Between the read and the write, other buyers read the same old number,
+ * so several of them all see 1 seat left and all take it.
+ * @param {ObjectId} eventId
+ * @returns {Promise<boolean>} true if this buyer thinks they got the seat
+ */
 async function checkThenTake(eventId){
     const event = await events.findOne({'_id': eventId});
     if(event.seatsLeft > 0) {
@@ -16,7 +26,13 @@ async function checkThenTake(eventId){
 }
 
 
-// The CatTree way: Check and change in one database operation.
+/**
+ * The CatTree way: check and change in one database operation.
+ * MongoDB updates one document atomically, so only one buyer's update can
+ * match "seatsLeft > 0" while the last seat is free.
+ * @param {ObjectId} eventId
+ * @returns {Promise<boolean>} true if this buyer got the seat
+ */
 async function atomicTake(eventId) {
     const result = await events.updateOne(
         {'_id': eventId, 'seatsLeft':{'$gt': 0}},
@@ -27,6 +43,12 @@ async function atomicTake(eventId) {
 
 
 
+/**
+ * Makes a 1-seat scratch event, starts BUYERS calls of takeFunc at the same
+ * time, prints how many "won" and the final seatsLeft, then deletes the event.
+ * @param {string} name - the label to print
+ * @param {function(ObjectId): Promise<boolean>} takeFunc - checkThenTake or atomicTake
+ */
 async function test(name, takeFunc){
     // Create an event that has ONLY ONE SEAT.
     const inserted = await events.insertOne({'title': 'race-demo scratch event', 'capacity': 1, 'seatsLeft': 1});

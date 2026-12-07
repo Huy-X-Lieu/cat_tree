@@ -1,3 +1,11 @@
+/**
+ * server.js: the entry point of CatTree. Start it with: node server.js
+ *
+ * It sets up Express (JSON bodies and sessions), serves the HTML, CSS and
+ * browser JS files, adds the JSON API routes from users.js, events.js,
+ * admin.js and sales.js, then connects to MongoDB, fills an empty database
+ * with demo data, starts the hold sweeper and listens on port 8080.
+ */
 const express                       = require('express');
 const session                       = require('express-session');
 const path                          = require('path');
@@ -22,6 +30,13 @@ app.use(session({
     'saveUninitialized': false              // don't create a session until someone logs in
 }));
 
+/**
+ * Makes a route handler that sends one file from this folder.
+ * Only the files listed below are served, so server code such as db.js
+ * can never be downloaded.
+ * @param {string} name - the file name, e.g. 'home.html'
+ * @returns {function(req, res)} an Express route handler
+ */
 function sendPage(name){
     return (req,res) => res.sendFile(path.join(__dirname, name));
 }
@@ -62,6 +77,11 @@ app.use(function (err, req, res, next){
     return res.status(500).json({'error':'Something went wrong on the server.'});
 });
 
+/**
+ * Starts the app: connect to MongoDB, add demo data if the database is empty,
+ * start the sweeper that expires old holds, then listen on port 8080.
+ * If any step fails (usually MongoDB is not running), the process exits with code 1.
+ */
 async function main(){
     await connectDb();
     await seedIfEmpty();

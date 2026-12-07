@@ -1,3 +1,11 @@
+/**
+ * ui_events.js: the pages that show events to visitors (home.html and event.html).
+ */
+
+/**
+ * home.html: draws one card per event on sale in #events. Each card shows the
+ * date, title, venue and time, price and seats left, and links to its event page.
+ */
 async function initHome(){
     await loadNav();
     const eventContainer = document.getElementById('events');
@@ -100,6 +108,11 @@ async function initHome(){
     }
 }
 
+/**
+ * event.html?id=...: fills in the event's details and the seats-left bar.
+ * Logged-in users get a "Hold a seat" button while seats are left (holdSeat
+ * is in ui_sales.js); logged-out visitors get a "Log in to hold a seat" link.
+ */
 async function initEvent(){
     const user = await loadNav();
     const id = getParam('id')

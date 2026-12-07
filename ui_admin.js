@@ -1,5 +1,14 @@
-// admin.html: a table with one row per event, cancelled ones too.
-// Calling it again redraws the page (cancelEvent does that).
+/**
+ * ui_admin.js: the admin pages, admin.html (the events table) and
+ * event_form.html (create or edit an event). The server checks the
+ * admin role on every call; these pages only hide what a non-admin can't use.
+ */
+
+/**
+ * admin.html: a table with one row per event, cancelled ones too.
+ * Events on sale get "Edit" and "Cancel". Calling it again redraws the
+ * table (cancelEvent does that). Non-admins see only an "Admins only" message.
+ */
 async function initAdmin(){
     await loadNav();
     const eventRows = document.getElementById('event_rows');
@@ -98,6 +107,11 @@ async function initAdmin(){
     }
 }
 
+/**
+ * admin.html: the "Cancel" button of one row. Asks the admin to confirm,
+ * cancels the event, then redraws the table.
+ * @param {string} id - the event's _id
+ */
 async function cancelEvent(id){
     if(!window.confirm('Cancel this event? Existing tickets will not be refunded.')){
         return;
@@ -112,7 +126,11 @@ async function cancelEvent(id){
 }
 
 
-// event_form.html: no ?id= means a new event; ?id= means edit that event
+/**
+ * event_form.html: no ?id= means a new event; ?id= means edit that event.
+ * When editing, the form is filled from /api/admin/events and the seats box
+ * is hidden, because capacity can't change after an event is created.
+ */
 async function initEventForm(){
     const user = await loadNav();
     const id = getParam('id');
@@ -161,12 +179,19 @@ async function initEventForm(){
     document.getElementById('price').value = (theEvent.priceCents / 100).toFixed(2);
 
     // The date box needs local time written as YYYY-MM-DDTHH:mm.
+    // toISOString() always writes UTC, so first shift the time by the
+    // timezone offset; then the UTC digits it writes are the local time.
     const d = new Date(theEvent.date);
+    const offsetMs = d.getTimezoneOffset() * 60 * 1000;
     document.getElementById('date').value =
-        new Date(d.getTime()).toISOString().slice(0, 16);
+        new Date(d.getTime() - offsetMs).toISOString().slice(0, 16);
 }
 
-// event_form.html: the "Save event" button
+/**
+ * event_form.html: the "Save event" button. Checks the easy mistakes first,
+ * then sends POST (new event, with capacity) or PUT (edit) and goes back to
+ * admin.html. The server checks every field again.
+ */
 async function saveEvent(){
     const id = getParam('id');
     const dateValue = document.getElementById('date').value;

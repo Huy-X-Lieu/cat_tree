@@ -1,5 +1,17 @@
+/**
+ * check.js: checks that the seat counts in the database add up.
+ * Run: node check.js   (MongoDB must be running; the server may be running too)
+ *
+ * For every event it checks:
+ *   - capacity === seatsLeft + held sales + confirmed sales  (no seat lost or sold twice)
+ *   - seatsLeft is never negative
+ * and every confirmed sale must have a paymentRef.
+ *
+ * Prints "OK" and exits with code 0, or prints each problem and exits with code 1.
+ */
 const {events, sales, connectDb, closeDb} = require('./db');
 
+/** Runs every check and prints the result. */
 async function main(){
     await connectDb();
     const problems = [];

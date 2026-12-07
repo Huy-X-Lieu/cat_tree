@@ -1,3 +1,12 @@
+/**
+ * ui_users.js: the buttons on login.html and register.html.
+ * Both pages read the #username and #password boxes.
+ */
+
+/**
+ * login.html: the "Log in" button. Admins go to the Admin page,
+ * everyone else to the home page. A failed login shows the server's message.
+ */
 async function login(){
     const username = document.getElementById('username').value;
     const password = document.getElementById('password').value;
@@ -17,6 +26,10 @@ async function login(){
 }
 
 
+/**
+ * register.html: the "Create account" button. The server logs the new user
+ * in right away, so on success it goes straight to the home page.
+ */
 async function register(){
     const username = document.getElementById('username').value;
     const password = document.getElementById('password').value;

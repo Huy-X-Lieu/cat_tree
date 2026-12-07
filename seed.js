@@ -1,7 +1,13 @@
+/**
+ * seed.js: fills an empty database with demo accounts and events.
+ * server.js and reset.js call seedIfEmpty(); this file is not run on its own.
+ */
 const {users, events} = require ('./db');
 const crypto = require('crypto');
 const {hashPassword} = require('./users');
 
+// The demo accounts: 3 admins (admin, carol, will) and 17 regular users.
+// Every password is the username + "12345".
 const demoUsers = [
     { username: "admin",  password: "admin12345",  role: "admin" },
     { username: "alice",  password: "alice12345",  role: "user" },
@@ -26,6 +32,10 @@ const demoUsers = [
 ];
 
 
+/**
+ * Inserts the demo accounts, each with its own random salt and hashed password.
+ * @returns {Promise<void>}
+ */
 async function seedDemoUsers(){
     // Hash user passwords before inserting accounts into the database
     const userList = demoUsers.map(({username, password,role}) => {
@@ -38,6 +48,12 @@ async function seedDemoUsers(){
     await users.insertMany(userList);
 }
 
+/**
+ * Inserts three demo events, 7, 8 and 9 days from now, created by "admin".
+ * The third has only 1 seat, for testing the last-seat race.
+ * Run it after seedDemoUsers, because it looks up the admin account.
+ * @returns {Promise<void>}
+ */
 async function seedDemoEvents(){
     const admin = await users.findOne({'username': 'admin'});
     const adminId = admin._id;
@@ -88,6 +104,12 @@ async function seedDemoEvents(){
 }
 
 
+/**
+ * Makes sure the unique index on username exists, then adds the demo data,
+ * but only when there are no users and no events yet. An existing database
+ * is never changed.
+ * @returns {Promise<void>}
+ */
 async function seedIfEmpty(){
     //Configure the user collection to allow only unique documents
     //No multiple accounts can have the same username

@@ -1,3 +1,8 @@
+/**
+ * ui_sales.js: holding a seat (event.html), checkout with its countdown
+ * (checkout.html?id=<saleId>) and the list of the user's tickets (tickets.html).
+ */
+
 // checkout.html remembers these between initCheckout() and the button clicks.
 let countdownTimer = null;     // the setInterval timer of the countdown
 let secondsLeft = 0;           // seconds until the hold runs out
@@ -5,7 +10,11 @@ let startSeconds = 0;          // seconds left when the page opened (the full re
 let saleEventId = null;        // the event of this sale, for the "Back to the event" link
 
 
-// event.html: the "Hold a seat" button
+/**
+ * event.html: the "Hold a seat" button. On success it opens the checkout page
+ * for the new hold. If the user already holds a seat for this event, it opens
+ * that hold's checkout page instead.
+ */
 async function holdSeat(){
     const holdSeatButton = document.getElementById('hold_seat_btn');
     holdSeatButton.disabled = true;     // stops a second click while we wait
@@ -25,7 +34,11 @@ async function holdSeat(){
 }
 
 
-// checkout.html
+/**
+ * checkout.html?id=<saleId>: shows the held seat. A 'held' sale gets the
+ * "Confirm and pay" and "Release seat" buttons and the countdown; a sale that
+ * is confirmed, released or expired shows only its status and a link.
+ */
 async function initCheckout(){
     await loadNav();
     const id = getParam('id');
@@ -119,7 +132,10 @@ function formatSeconds(totalSeconds){
     return minutes + ':' + seconds;
 }
 
-// Counts down from the server's number (not from the computer's clock), once a second.
+/**
+ * Counts down from the server's number (not from the computer's clock), once a second.
+ * @param {number} seconds - secondsLeft from GET /api/sales/:id
+ */
 function startCountdown(seconds){
     secondsLeft = seconds;
     startSeconds = seconds;
@@ -151,7 +167,12 @@ function drawCountdown(){
     document.getElementById('timer_fill').style.width = percent + '%';
 }
 
-// The countdown is only to help the user: the server checks the time again on confirm.
+/**
+ * Stops the countdown and turns the checkout off: greys out "Confirm and pay",
+ * hides "Release seat" and shows message with a link back to the event.
+ * The countdown is only to help the user: the server checks the time again on confirm.
+ * @param {string} [message] - the text to show
+ */
 function holdExpired(message = 'Your hold expired.'){
     clearInterval(countdownTimer);
     secondsLeft = 0;
@@ -179,6 +200,11 @@ function setCheckoutButtons(enabled){
     document.getElementById('release').disabled = !enabled;
 }
 
+/**
+ * checkout.html: the "Confirm and pay" button. Success or "already confirmed"
+ * (409) goes to My tickets; an expired, released or cancelled hold (410) shows
+ * the expired state; any other error turns the buttons back on.
+ */
 async function confirmSale(){
     setCheckoutButtons(false);      // stops a double click; the server is safe anyway
 
@@ -199,6 +225,7 @@ async function confirmSale(){
     }
 }
 
+/** checkout.html: the "Release seat" button. Gives the seat back and returns to the event. */
 async function releaseSale(){
     setCheckoutButtons(false);
 
@@ -212,7 +239,10 @@ async function releaseSale(){
 }
 
 
-// tickets.html: one card per confirmed ticket
+/**
+ * tickets.html: one card per confirmed ticket, with the price paid and the
+ * payment reference. Tickets for cancelled events are marked "Event cancelled".
+ */
 async function initTickets(){
     const user = await loadNav();
     const ticketContainer = document.getElementById('tickets');
